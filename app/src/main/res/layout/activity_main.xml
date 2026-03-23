@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 상단 검색바 영역 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <EditText
+            android:id="@+id/etAddress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="검색할 지번 주소 입력"
+            android:inputType="text"
+            android:maxLines="1"/>
+
+        <Button
+            android:id="@+id/btnSearch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="검색"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <!-- 최신 안드로이드 권장 사항인 FragmentContainerView 사용 -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/map"
+        android:name="com.naver.maps.map.MapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- 하단 버튼 영역 (스크롤 가능) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#F5F5F5"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <Button android:id="@+id/btnMapType" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="위성지도" android:layout_marginEnd="4dp" android:backgroundTint="#4CAF50"/>
+            <Button android:id="@+id/btnRtk" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RTK 연동" android:layout_marginEnd="4dp" android:backgroundTint="#2196F3"/>
+            <Button android:id="@+id/btnExport" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="저장" android:layout_marginEnd="4dp"/>
+            <Button android:id="@+id/btnImport" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="불러오기" android:layout_marginEnd="4dp"/>
+            <Button android:id="@+id/btnDrawPolygon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="경계그리기" android:layout_marginEnd="4dp"/>
+            <Button android:id="@+id/btnCalcArea" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="면적계산" android:layout_marginEnd="4dp"/>
+            <Button android:id="@+id/btnClear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="초기화" android:backgroundTint="#FF5252"/>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>
